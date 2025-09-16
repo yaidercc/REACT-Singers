@@ -1,0 +1,225 @@
+@use "../../styles/index.scss" as *;
+
+header {
+    height: 100vh;
+}
+
+.menu {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    width: 100%;
+    background-color: transparent;
+
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+
+    &__header {
+        display: contents;
+    }
+
+    &__logo {
+        font-weight: bold;
+        color: white;
+        justify-self: start;
+    }
+
+    &__hamburger {
+        display: block;
+        cursor: pointer;
+        justify-self: end;
+
+        input {
+            display: none;
+        }
+
+        svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .line {
+            fill: none;
+            stroke: white;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 3;
+            transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+                stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .line-top-bottom {
+            stroke-dasharray: 12 63;
+        }
+
+        input:checked+svg {
+            transform: rotate(-45deg);
+        }
+
+        input:checked+svg .line-top-bottom {
+            stroke-dasharray: 20 300;
+            stroke-dashoffset: -32.42;
+        }
+    }
+
+    &__items,
+    .btn__see-opensea {
+        display: none;
+    }
+
+    &__items.show {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(30, 58, 95, 0.98);
+        backdrop-filter: blur(10px);
+        padding: 2rem 1rem;
+        grid-column: 1 / -1;
+
+        ul {
+            @include Flex($justify: center, $align: center, $direction: column);
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: transparent;
+            border: none;
+            gap: 1rem;
+
+            li {
+                padding: 1rem;
+                color: white;
+                cursor: pointer;
+                font-weight: 500;
+                border-radius: 8px;
+                text-align: center;
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                }
+            }
+        }
+    }
+
+    .btn__see-opensea.show {
+        display: block;
+        position: absolute;
+        top: calc(100% + 300px);
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 2rem;
+        padding: 10px 16px;
+        border-radius: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        @include btn-secondary(#fbbf24);
+        color: #fff;
+    }
+
+    @include responsive(425px) {
+        &__logo {
+            font-size: 2rem;
+        }
+
+        &__items.show {
+            padding: 2rem;
+
+            ul {
+                gap: 1.5rem;
+
+                li {
+                    padding: 1.2rem;
+                }
+            }
+        }
+
+        .btn__see-opensea.show {
+            top: calc(100% + 350px);
+            padding: 10px 20px;
+        }
+    }
+
+    @include responsive(768px) {
+        padding: 1.5rem;
+    }
+
+    @include responsive(991px) {
+        padding: 2rem;
+        grid-template-columns: 1fr auto 1fr; 
+        gap: 2rem;
+
+        &__hamburger {
+            display: none !important;
+        }
+
+        &__items {
+            display: block !important;
+            position: static;
+            justify-self: center;
+            background-color: transparent;
+            padding: 0;
+            backdrop-filter: none;
+            grid-column: auto;
+
+            ul {
+                @include Flex($justify: center, $align: center, $direction: row);
+                border-radius: 8px;
+                overflow: hidden;
+                gap: 0;
+
+                li {
+                    padding: 12px 20px;
+                    border-radius: 0;
+                    text-align: left;
+
+                    &:last-child {
+                        border-right: none;
+                    }
+
+                    &:hover {
+                        background-color: rgba(255, 255, 255, 0.1);
+                    }
+                }
+            }
+        }
+
+        .btn__see-opensea {
+            display: block !important;
+            position: static;
+            justify-self: end;
+            transform: none;
+            margin: 0;
+            padding: 10px 20px;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            @include btn-secondary(#fbbf24);
+            color: #fff;
+            top: auto;
+            left: auto;
+        }
+    }
+
+    @include responsive(1200px) {
+        padding: 2rem 3rem;
+        gap: 3rem;
+
+        &__items ul li {
+            padding: 14px 24px;
+            font-size: 1.6rem;
+        }
+
+        .btn__see-opensea {
+            padding: 12px 24px;
+        }
+    }
+}

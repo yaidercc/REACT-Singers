@@ -1,4 +1,4 @@
-import SingerForm from "../../components/Singer/SingerForm";
+import SingerForm from "../../components/singer/SingerForm";
 import "./Modal.scss";
 export const Modal = ({ title, open, onClose, dataToEdit }) => {
     return (

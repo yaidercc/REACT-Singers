@@ -1,12 +1,13 @@
-import NavBar from './components/NavBar/NavBar'
-import Singer from './components/Singer/Singer'
+
+import Header from './components/header/Header'
+import Singer from './components/singer/Singer'
 import { SingerProvider } from './context/SingerContext'
 
 
 const Singers = () => {
     return (
         <SingerProvider>
-            {/* <NavBar /> */}
+            <Header />
             <Singer />
         </SingerProvider>
     )
