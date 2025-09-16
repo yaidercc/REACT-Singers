@@ -1,8 +1,15 @@
 @use "../../styles/index.scss" as *;
 
-
 .menu {
-    @include Flex($justify: space-between);
+    position: sticky;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    top: 5px;
+
+    &__header {
+        @include Flex($justify: space-between);
+    }
 
     &__items {
         opacity: 0;
@@ -14,7 +21,6 @@
         width: 100%;
         height: 100vh;
         padding: 1rem;
-        background: #eee;
         transition: transform .5s ease-in-out, opacity .5s ease-in-out;
 
         &.show {
@@ -31,6 +37,70 @@
         }
     }
 
+    &__logo {
+        font-size: 2.6rem;
+        font-weight: bold;
+    }
+
+    &__hamburger {
+        cursor: pointer;
+    }
+
+    &__hamburger input {
+        display: none;
+    }
+
+    &__hamburger svg {
+        height: 3em;
+        transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .line {
+        fill: none;
+        stroke: black;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3;
+        transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+            stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .line-top-bottom {
+        stroke-dasharray: 12 63;
+    }
+
+    &__hamburger input:checked+svg {
+        transform: rotate(-45deg);
+    }
+
+    &__hamburger input:checked+svg .line-top-bottom {
+        stroke-dasharray: 20 300;
+        stroke-dashoffset: -32.42;
+    }
+
+    .lang_items {
+        background-color: rgb(175, 175, 175);
+        height: 3rem;
+        border-radius: 0.5rem;
+        padding: 1rem 0;
+        @include Flex($justify: space-between, $align: center, $direction: row);
+        border: 1px solid #777777;
+
+        button {
+            cursor: pointer;
+            margin: 0;
+            height: 3rem;
+            width: 2.6em;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+
+            &.active {
+                background-color: #816FEA;
+                color: white;
+            }
+        }
+    }
+
     @include Desktop {
         display: flex;
         align-items: center;
@@ -41,12 +111,25 @@
 
 
         &__items {
-            @include Flex($justify: flex-end, $direction: row);
+            @include Flex($justify: center, $direction: row);
             margin-top: 0;
             gap: 2rem;
             font-weight: 500;
             height: 100%;
-            background-color: transparent;
+            width: 70%;
+            // margin-right: ;
+
+            // background-color: transparent;
+
+            // background-color: red;
+            ul {
+                // background-color: red;
+                @include Flex($justify: space-between, $direction: row, );
+                gap: 1rem;
+            }
+            button{
+                justify-self: flex-end;
+            }
         }
     }
 }

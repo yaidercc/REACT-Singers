@@ -1,0 +1,39 @@
+@use "../../styles/index.scss" as *;
+
+.singer {
+    &__button {
+        @include Flex($justify: flex-end);
+
+        height: 5rem;
+
+
+        button:hover {
+            transform: scale(1.1);
+        }
+    }
+
+    &__table {
+        .actions__buttons {
+            &.delete {
+                background-color: red;
+                color: #fff;
+                padding: 1rem;
+                border-radius: 1rem;
+            }
+        }
+    }
+}
+
+.singer__button,
+.form {
+    button {
+        background-color: $main-color;
+        @extend %btn;
+    }
+}
+
+.form {
+    input {
+        margin-bottom: 1rem;
+    }
+}

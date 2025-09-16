@@ -1,0 +1,46 @@
+@use "../../styles/index.scss" as *;
+
+.overlay {
+  @extend %overlay;
+  transition: visibility 0.4s ease-in-out;
+
+  .modal {
+    background-color: #fff;
+    max-width: 95%;
+    width: 55rem;
+  }
+}
+
+.modal {
+  color: $black-color;
+  border-radius: 1rem;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 9px 9px 15px $shadow;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 1rem;
+
+    h2 {
+      font-size: calc(1em + 1vw);
+    }
+
+    .btn_close {
+      font-size: 2rem;
+      font-weight: 600;
+      color: gray;
+      transition: 0.3s all ease-in-out;
+
+      &:hover {
+        color: $black-color;
+      }
+    }
+  }
+
+  .form {
+    padding: 0 2rem 4rem 2rem;
+    padding: 2rem;
+  }
+}
