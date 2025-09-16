@@ -1,0 +1,52 @@
+@use "../../styles/index.scss" as *;
+
+
+.menu {
+    @include Flex($justify: space-between);
+
+    &__items {
+        opacity: 0;
+        transform: translateY(-150%);
+        position: absolute;
+        z-index: 5;
+        @include Flex($justify: flex-start, $direction: column);
+        gap: 7rem;
+        width: 100%;
+        height: 100vh;
+        padding: 1rem;
+        background: #eee;
+        transition: transform .5s ease-in-out, opacity .5s ease-in-out;
+
+        &.show {
+            transform: translateY(0%);
+            opacity: 1;
+        }
+
+        a {
+            transition: color .3s ease-in-out;
+        }
+
+        a:hover {
+            color: #816FEA;
+        }
+    }
+
+    @include Desktop {
+        display: flex;
+        align-items: center;
+        width: 95%;
+        padding: 2rem 0;
+        position: sticky;
+        top: 5px;
+
+
+        &__items {
+            @include Flex($justify: flex-end, $direction: row);
+            margin-top: 0;
+            gap: 2rem;
+            font-weight: 500;
+            height: 100%;
+            background-color: transparent;
+        }
+    }
+}
