@@ -1,8 +1,12 @@
 @use "../../styles/index.scss" as *;
 
-header {
-    height: 100vh;
+.hero-wrapper {
+    min-height: 85vh;
+    @include Flex($justify: space-between, $align: stretch, $direction: column);
+    margin-bottom: 5rem;
 }
+
+
 
 .menu {
     position: sticky;
@@ -16,7 +20,9 @@ header {
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 1rem;
-
+    &__wrapper{
+        background-color: #072338;
+    }
     &__header {
         display: contents;
     }
@@ -76,7 +82,7 @@ header {
         top: 100%;
         left: 0;
         right: 0;
-        background-color: rgba(30, 58, 95, 0.98);
+        background-color: #072338;
         backdrop-filter: blur(10px);
         padding: 2rem 1rem;
         grid-column: 1 / -1;
@@ -152,7 +158,7 @@ header {
 
     @include responsive(991px) {
         padding: 2rem;
-        grid-template-columns: 1fr auto 1fr; 
+        grid-template-columns: 1fr auto 1fr;
         gap: 2rem;
 
         &__hamburger {
@@ -220,6 +226,170 @@ header {
 
         .btn__see-opensea {
             padding: 12px 24px;
+        }
+    }
+}
+
+.hero {
+    @include Flex($justify: center, $align: center, $direction: row);
+
+    button {
+        background-color: $main-color;
+        @extend %btn;
+    }
+
+    text-align: center;
+    height: 100%;
+
+    &__text {
+        @include Flex($justify: center, $align: center, $direction: column);
+        gap: 2rem;
+
+        h1 {
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.5;
+        }
+
+        span {
+            position: relative;
+            display: inline-block;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 120%;
+                height: 120%;
+                border: 3px solid #fbbf24;
+                border-radius: 50%;
+                z-index: -1;
+            }
+        }
+    }
+
+    &__image {
+        display: none;
+    }
+
+
+
+    @include Desktop {
+        text-align: left;
+        @include Flex($justify: space-between, $align: center, $direction: row);
+
+        &__text {
+            @include Flex($justify: flex-start, $align: flex-start, $direction: column);
+            gap: 3rem;
+
+            h1 {
+                font-size: 6rem;
+            }
+
+            p {
+                line-height: 1.5;
+            }
+        }
+
+        &__image {
+            display: block;
+            height: 53.5rem;
+            width: 50rem;
+
+            img {
+                width: 90%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+    }
+
+    @include responsive(1920px) {
+        &__image {
+            display: block;
+            height: 75rem;
+            width: 50%;
+
+            img {
+                width: 95%;
+                height: 100%;
+                object-fit: cover;
+                margin-right: 0;
+            }
+        }
+
+    }
+}
+
+.forusers__line {
+    background-color: #fbbf24;
+    padding: 1.5rem 0;
+    overflow: hidden;
+
+    p {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #3d2914; 
+        text-align: center;
+        margin: 0;
+        white-space: nowrap;
+        font-family: 'Arial Black', Arial, sans-serif;
+        letter-spacing: 0.1em; 
+        animation: scroll-text 15s linear infinite;
+    }
+
+    @keyframes scroll-text {
+        0% {
+            transform: translateX(100%);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+
+
+    @include responsive(320px) {
+        padding: 1rem 0;
+
+        p {
+            font-size: 1.3rem;
+            animation-duration: 20s;
+        }
+    }
+
+
+    @include responsive(425px) {
+        p {
+            font-size: 1.6rem;
+        }
+    }
+
+
+    @include responsive(768px) {
+        p {
+            font-size: 2rem;
+        }
+    }
+
+
+    @include responsive(991px) {
+        padding: 2rem 0;
+
+        p {
+            font-size: 3rem;
+        }
+    }
+
+
+    @include responsive(1200px) {
+        p {
+            font-size: 3.5rem;
         }
     }
 }

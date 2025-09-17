@@ -5,7 +5,7 @@ import "./Singer.scss";
 const Singer = () => {
     
     return (
-        <div>
+        <div className="singer">
             <SingerTable />
         </div>
     )
